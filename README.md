@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 777 Skills Website
+
+A modern, responsive website for 777 Skills, LLC - a provider of licensed skill game machines and comprehensive support services in San Antonio, TX and surrounding areas.
+
+## Features
+
+- **Modern Design**: Built with Next.js 15, TypeScript, and Tailwind CSS
+- **ReactBits Components**: Custom animated components inspired by ReactBits.dev
+- **Responsive**: Fully responsive design optimized for all devices
+- **Performance**: Optimized for speed with lazy loading and code splitting
+- **SEO Optimized**: Includes metadata, structured data, and semantic HTML
+- **Accessibility**: WCAG 2.1 AA compliant with proper ARIA labels
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS v4
+- **Animations**: Framer Motion
+- **Icons**: Lucide React
+- **Fonts**: Space Grotesk (headings), Inter (body)
+
+## Project Structure
+
+```
+app/
+├── components/
+│   ├── backgrounds/     # Background effect components
+│   ├── hero/            # Hero section components
+│   ├── products/        # Product showcase components
+│   ├── services/        # Services section components
+│   ├── about/           # About section components
+│   ├── contact/         # Contact form and map
+│   └── ui/              # Reusable UI components
+├── lib/                 # Utility functions
+├── products/            # Products page
+├── services/            # Services page
+├── about/               # About page
+└── contact/             # Contact page
+```
 
 ## Getting Started
 
-First, run the development server:
-
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Run the development server:
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Custom Colors
 
-## Learn More
+The project uses the following brand colors:
 
-To learn more about Next.js, take a look at the following resources:
+- **Primary Blue**: `#00B4D8`
+- **Primary Orange**: `#F7941D`
+- **Dark Navy**: `#0A1128`
+- **Accent Cyan**: `#90E0EF`
+- **Accent Gold**: `#FFB703`
+- **Success Green**: `#06D6A0`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Components
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Background Effects
+- Liquid Chrome
+- Aurora
+- Iridescence
+- Floating Lines
+- Dot Grid
+- Chroma Grid
 
-## Deploy on Vercel
+### UI Components
+- Gradient Text
+- Shiny Text
+- Electric Button (with click sparks)
+- Magnet Button
+- Count Up Animation
+- Scroll Reveal
+- Navigation (with glassmorphism)
+- Wave Dividers
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Product Components
+- Spotlight Card
+- Product Showcase (horizontal scroll)
+- Glare Hover Effect
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Pages
+
+- **Homepage**: Hero section, products showcase, services, stats, and contact form
+- **Products**: Detailed product listings with filters
+- **Services**: Technical support, software services, and customer support
+- **About**: Company story, stats, and service areas
+- **Contact**: Contact form, business information, and map
+
+## Build for Production
+
+```bash
+npm run build
+npm start
+```
+
+## License
+
+© 2024 777 Skills, LLC. All rights reserved.
