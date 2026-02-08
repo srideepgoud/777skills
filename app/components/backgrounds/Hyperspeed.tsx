@@ -475,9 +475,7 @@ const Hyperspeed = ({
         const smaaPass = new EffectPass(
           this.camera,
           new SMAAEffect({
-            preset: SMAAPreset.MEDIUM,
-            searchImage: SMAAEffect.searchImageDataURL,
-            areaImage: SMAAEffect.areaImageDataURL
+            preset: SMAAPreset.MEDIUM
           })
         );
         this.renderPass.renderToScreen = false;
@@ -700,7 +698,7 @@ const Hyperspeed = ({
       colors: any;
       speed: number[];
       fade: THREE.Vector2;
-      mesh: THREE.Mesh;
+      mesh!: THREE.Mesh;
 
       constructor(webgl: App, options: any, colors: any, speed: number[], fade: THREE.Vector2) {
         this.webgl = webgl;
@@ -715,7 +713,8 @@ const Hyperspeed = ({
         let curve = new THREE.LineCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, -1));
         let geometry = new THREE.TubeGeometry(curve, 40, 1, 8, false);
 
-        let instanced = new THREE.InstancedBufferGeometry().copy(geometry);
+        let instanced = new THREE.InstancedBufferGeometry();
+        instanced.copy(geometry as any);
         instanced.instanceCount = options.lightPairsPerRoadWay * 2;
 
         let laneWidth = options.roadWidth / options.lanesPerRoad;
@@ -806,7 +805,7 @@ const Hyperspeed = ({
       }
 
       update(time: number) {
-        this.mesh.material.uniforms.uTime.value = time;
+        (this.mesh.material as THREE.ShaderMaterial).uniforms.uTime.value = time;
       }
     }
 
@@ -862,7 +861,7 @@ const Hyperspeed = ({
     class LightsSticks {
       webgl: App;
       options: any;
-      mesh: THREE.Mesh;
+      mesh!: THREE.Mesh;
 
       constructor(webgl: App, options: any) {
         this.webgl = webgl;
@@ -872,7 +871,8 @@ const Hyperspeed = ({
       init() {
         const options = this.options;
         const geometry = new THREE.PlaneGeometry(1, 1);
-        let instanced = new THREE.InstancedBufferGeometry().copy(geometry);
+        let instanced = new THREE.InstancedBufferGeometry();
+        instanced.copy(geometry as any);
         let totalSticks = options.totalSideLightSticks;
         instanced.instanceCount = totalSticks;
 
@@ -934,7 +934,7 @@ const Hyperspeed = ({
       }
 
       update(time: number) {
-        this.mesh.material.uniforms.uTime.value = time;
+        (this.mesh.material as THREE.ShaderMaterial).uniforms.uTime.value = time;
       }
     }
 
@@ -993,9 +993,9 @@ const Hyperspeed = ({
       webgl: App;
       options: any;
       uTime: { value: number };
-      leftRoadWay: THREE.Mesh;
-      rightRoadWay: THREE.Mesh;
-      island: THREE.Mesh;
+      leftRoadWay!: THREE.Mesh;
+      rightRoadWay!: THREE.Mesh;
+      island!: THREE.Mesh;
 
       constructor(webgl: App, options: any) {
         this.webgl = webgl;

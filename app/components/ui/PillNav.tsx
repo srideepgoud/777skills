@@ -260,7 +260,7 @@ const PillNav = ({
       <nav
         className={`w-full md:w-max flex items-center justify-between md:justify-start box-border px-4 md:px-0 ${className}`}
         aria-label="Primary"
-        style={cssVars}
+        style={cssVars as React.CSSProperties}
       >
         {isRouterLink(items[0]?.href) ? (
           <Link

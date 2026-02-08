@@ -19,7 +19,7 @@ export default function GradientText({
   showBorder = false,
 }: GradientTextProps) {
   const spanRef = useRef<HTMLSpanElement>(null);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<number | undefined>(undefined);
   const offsetRef = useRef(0);
 
   // Ensure first and last colors match for seamless loop
